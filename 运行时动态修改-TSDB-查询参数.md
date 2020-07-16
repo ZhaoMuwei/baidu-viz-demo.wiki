@@ -1,6 +1,6 @@
 在[“数据源接入：时序数据库 TSDB”例子](https://github.com/ZhaoMuwei/baidu-viz-demo/wiki/%E6%95%B0%E6%8D%AE%E6%BA%90%E6%8E%A5%E5%85%A5%EF%BC%9A%E6%97%B6%E5%BA%8F%E6%95%B0%E6%8D%AE%E5%BA%93-TSDB)中，我们配置的参数为“city”为“bj”。自然的，仪表盘在运行时，只会拿到“bj”的数据。
 
-那么，如何在仪表盘运行时修改查询参数，而不修改数据表配置+重新保存仪表盘？这就需要写一些代码了。
+那么，如何在仪表盘运行时修改查询参数，使其展示“sh”的数据，而不修改数据表配置+重新保存仪表盘？这就需要写一些代码了。
 
 本文演示了如何使用 SDK 的方式将制作好的仪表盘嵌入到现有的网页中，并使用 SDK 提供的若干接口动态地修改仪表盘中数据表的查询参数。
 
@@ -46,7 +46,18 @@ npx serve .
 
 可以看到仪表盘已经正常运营起来了。接下来我们将修改部分代码，动态地修改查询参数，而不用重新回到画布进行编辑。
 
-14. 
+14. 找到第 50 行的`myDashboard.getDashboardConfig().then(function(config){`代码：
 
+> 由于这一段嵌入代码可能会被更新，代码行数请以实际行数为准。
+
+`getDashboardConfig`是物可视 JS SDK 提供的用于查询“仪表盘配置”的方法（[文档在这里](https://cloud.baidu.com/doc/IOTVIZ/s/vjwvxl9fj)）。打开浏览器的调试器，可以看到打印出了（一个复杂的）对象，这个对象描述了物可视仪表盘的配置：有哪些可视化组件、有哪些数据表、数据表的配置是什么等。既然我们已经拿到了配置，接下来的任务就很直观了，修改此配置，并将其写回（通过 `updateDataTableConfig` 方法，[文档在这里](https://cloud.baidu.com/doc/IOTVIZ/s/vjwvxl9fj#%E6%9B%B4%E6%96%B0%E4%BB%AA%E8%A1%A8%E7%9B%98%E9%85%8D%E7%BD%AE---updatedatatableconfig)）。
+
+15. 在调试器中将这个对象展开，其实很容易发现我们要修改的就是“in”字段：
+
+> 关于这个配置对象更详细的解释[在这里](https://cloud.baidu.com/doc/IOTVIZ/s/tjwvxl920#datatable%E7%9A%84%E8%BF%90%E8%A1%8C%E6%97%B6config)
+
+16. 接下来，我们写一段 JS 代码，将上述“in”字段改为“bj”：
+
+> 修改后的代码可以[在这里访问](TODO)，其中有更详细的注释。
 
 
